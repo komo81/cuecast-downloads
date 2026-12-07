@@ -1,54 +1,67 @@
 # CueCast downloads
 
-Official installation packages for **CueCast**, a camera, CueScore overlay and live-streaming application for Windows and Raspberry Pi.
+CueCast Station runs on the computer that captures and processes your video. Pair it with a club in CueCast Cloud to manage tables, cameras, CueScore overlays and live broadcasts from a browser.
 
-Website: [cuecast.freeward.dev](https://cuecast.freeward.dev) · Contact: [info@freeward.dev](mailto:info@freeward.dev)
+[Website](https://cuecast.freeward.dev/#downloads) · [CueCast Cloud](https://cuecast.freeward.dev/cloud) · [Contact](mailto:info@freeward.dev)
 
-This public repository contains releases and installation instructions only. The application's source repository is maintained separately and is not made public by these releases. No user settings, stream keys or sign-in tokens are included in the packages.
+## Download CueCast Station
 
-## Windows 10/11 x64
+These links point to the [latest stable release](https://github.com/komo81/cuecast-downloads/releases/latest). For Linux, select the package for your exact distribution and version.
 
-1. Download [cuecast-windows-x64.zip](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-windows-x64.zip).
-2. Extract it to a temporary folder and run **Install.cmd**.
-3. Keep your internet connection available: the online installer downloads pinned versions of FFmpeg, GStreamer, Chromium and Microsoft Visual C++ Runtime directly from their distributors. Archive checksums are verified. This may download several hundred MB and take a few minutes.
-4. Accept Microsoft's Visual C++ Runtime installation prompt if required.
-5. Use the **CueCast** desktop / Start menu shortcut next time. You can delete the extracted installer folder after successful installation.
+| Operating system | Architecture | Installer |
+| --- | --- | --- |
+| Windows 10 or 11 | x64 | [CueCast-Setup.exe](https://github.com/komo81/cuecast-downloads/releases/latest/download/CueCast-Setup.exe) |
+| Raspberry Pi OS 13 Lite (Trixie), 64-bit | ARM64 | [cuecast-raspberry-pi-arm64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-raspberry-pi-arm64.deb) |
+| Debian 11 (Bullseye) | x64 | [cuecast-debian-11-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-debian-11-amd64.deb) |
+| Debian 12 (Bookworm) | x64 | [cuecast-debian-12-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-debian-12-amd64.deb) |
+| Debian 13 (Trixie) | x64 | [cuecast-debian-13-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-debian-13-amd64.deb) |
+| Ubuntu 22.04 LTS (Jammy) | x64 | [cuecast-ubuntu-22.04-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-ubuntu-22.04-amd64.deb) |
+| Ubuntu 24.04 LTS (Noble) | x64 | [cuecast-ubuntu-24.04-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-ubuntu-24.04-amd64.deb) |
+| Ubuntu 26.04 LTS (Resolute) | x64 | [cuecast-ubuntu-26.04-amd64.deb](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-ubuntu-26.04-amd64.deb) |
 
-No separate Node.js, video tools or browser installation is required. Windows ARM64 is not supported. The installer is not digitally signed. Obtain it only from this repository and verify its checksum if in doubt.
+## Install on Windows
 
-Stop broadcasts and close CueCast before installing an update. Settings are preserved in `%LOCALAPPDATA%/CueCast/data`; back up that entire directory before updating. It contains sensitive account data and stream keys.
+1. Run `CueCast-Setup.exe` and approve the Windows administrator prompt. The installer is currently unsigned.
+2. Choose the installation folder and local port. The defaults are `%ProgramData%\CueCast` and port `8787`. Keep your internet connection available so the installer can fetch and verify the required video components. Node.js is bundled.
+3. When the station page opens, follow the pairing steps below. The **CueCast** shortcut opens the local station page again. The station service starts with Windows.
 
-## Raspberry Pi OS 64-bit / Debian 13 Trixie ARM64
+An alternative [Windows ZIP](https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-windows-x64.zip) is also available. Extract it and run `Install.cmd`. The built-in updater uses the same ZIP.
 
-Use standard **Raspberry Pi OS Lite 64-bit (Trixie)** on Raspberry Pi 4 or a compatible device. The package requires internet access to install dependencies from your system repositories.
+## Install on Linux
 
-```sh
-curl -fL https://github.com/komo81/cuecast-downloads/releases/latest/download/cuecast-raspberry-pi-arm64.deb -o cuecast-raspberry-pi-arm64.deb
+On Raspberry Pi 4 or later, use Raspberry Pi Imager to install the 64-bit Lite edition of Raspberry Pi OS 13. On x64 PCs, use the DEB for your Debian or Ubuntu version.
+
+Download the matching DEB from the table. In a terminal, open the download directory and run the following commands. The example uses Debian 13 x64. Replace the filename for your system.
+
+```bash
 sudo apt update
-sudo apt install ./cuecast-raspberry-pi-arm64.deb
+sudo apt install --no-install-recommends ./cuecast-debian-13-amd64.deb
 ```
 
-Open `http://DEVICE-HOSTNAME.local:8787` or `http://DEVICE-IP:8787` on the same local network. The application starts automatically as `cuecast.service`.
+APT installs the system dependencies and starts `cuecast.service`. Open [http://127.0.0.1:8787/](http://127.0.0.1:8787/) on the station or use `http://<station-ip>:8787/` from another device on the local network.
 
-For updates, first stop broadcasts and back up `/var/lib/cuecast`; then install the new DEB using the same procedure. The configuration is preserved. A service restart interrupts previews and broadcasts.
+```bash
+systemctl status cuecast.service
+sudo journalctl -u cuecast.service -n 100 --no-pager
+```
 
-The package does not contain the full Raspberry Pi OS image and does not format your SD card. It is not intended for 32-bit OS or Debian 12 Bookworm.
+## Pair with CueCast Cloud
 
-## Multiple tables and security
+On the local station page, choose **Připojit ke klubu** (Connect to a club). Open CueCast Cloud from the link or scan the QR code, then sign in and choose your club. A club administrator can also enter the pairing code shown on the station page.
 
-The original configuration becomes the first table automatically. Add further tables from the overview, configure their camera and output separately and use different stream keys for simultaneous broadcasts. An IP camera can be read by several tables if it supports multiple clients; a local USB/CSI camera is reserved to one active table at a time. Performance depends on the device and available hardware encoder sessions. Raspberry Pi can continue using one table.
+Use the local station page on a trusted network and keep its port off the public internet. Manage the paired station from CueCast Cloud.
 
-The local web interface has no user authentication. Keep it on a trusted network; do not expose ports 8787 or 8554 directly to the public internet. Remote access requires an appropriately secured connection. Video is processed locally and sent directly to your chosen output, not through the sign-in website.
+## Updates and checksums
 
-## Verification and third-party software
+Club administrators can install updates from the station’s update dialog in CueCast Cloud. For a manual update, stop broadcasts and previews first. On Windows, run the new installer and select the existing installation folder. On Linux, install the new DEB for the same distribution. Routine updates preserve settings and pairing. Local data lives in the `data` folder of the Windows installation or in `/var/lib/cuecast` on Linux.
 
-Each release includes **SHA256SUMS.txt**, version notes and package information. On Windows, use `Get-FileHash FILE -Algorithm SHA256`; on Linux, use `sha256sum FILE` and compare the result with the release file.
+To verify a download, get [SHA256SUMS.txt](https://github.com/komo81/cuecast-downloads/releases/latest/download/SHA256SUMS.txt) from the same release as the installer and compare it with the output of one of these commands.
 
-The public Windows ZIP includes Node.js and MediaMTX with their original MIT license notices, plus production JavaScript dependencies and their license files. GPL/LGPL video tools and Chromium are downloaded from upstream on your device rather than redistributed in this ZIP. The Pi package installs system video tools using APT. Third-party licenses and notices remain with their respective runtimes. The proprietary Microsoft Visual C++ Runtime is obtained from Microsoft.
+- Windows PowerShell — `Get-FileHash .\CueCast-Setup.exe -Algorithm SHA256`
+- Linux — `sha256sum cuecast-debian-13-amd64.deb` (use the filename you downloaded)
 
 ## Stručný český návod
 
-- **Windows:** stáhněte ZIP, rozbalte, spusťte `Install.cmd`. Instalace potřebuje internet a může trvat několik minut. Potom spouštějte zástupcem CueCast.
-- **Raspberry Pi:** použijte Raspberry Pi OS Lite 64-bit Trixie, stáhněte DEB a spusťte výše uvedené příkazy. Web je na `http://ADRESA-ZARIZENI:8787`.
-- **Aktualizace:** zastavte vysílání, zazálohujte celý adresář dat, zavřete CueCast (Windows) a spusťte nový instalátor. U Pi instalace restartuje službu.
-- **Síť:** aplikace nemá místní přihlašování; zpřístupněte ji pouze důvěryhodným uživatelům a nevystavujte její porty veřejně.
+- Ve **Windows** stáhněte a spusťte `CueCast-Setup.exe`. Vyberte složku a port. Instalátor otevře stránku pro připojení stanice ke klubu.
+- Pro **Raspberry Pi, Debian a Ubuntu** stáhněte odpovídající DEB z tabulky a nainstalujte jej přes APT podle příkladu výše. Stránku stanice otevřete na portu `8787` v místní síti.
+- **Po spárování** nastavíte stoly, kamery a vysílání v [CueCast Cloudu](https://cuecast.freeward.dev/cloud). Aktualizace najdete u příslušné stanice.
